@@ -19,6 +19,7 @@ Re-running is safe — all steps are idempotent. Dotfiles are linked first, so t
 | git | brew | apt |
 | emacs | brew | apt |
 | uv | installer | installer |
+| claude code | installer | installer |
 | duckdb | brew | GitHub release |
 | tmux | brew | apt |
 | jq | brew | apt |

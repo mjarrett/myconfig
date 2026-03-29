@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -uo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
@@ -8,6 +8,12 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 log()  { echo "==> $*"; }
 ok()   { echo "    [ok] $*"; }
 skip() { echo "    [skip] $*"; }
+warn() { echo "    [warn] $*"; }
+
+try() {
+    local name="$1"; shift
+    "$@" || warn "$name failed, continuing"
+}
 
 detect_os() {
     case "$(uname -s)" in
@@ -66,6 +72,16 @@ install_emacs() {
         *)      echo "    [warn] Unsupported OS for emacs install, skipping" ;;
     esac
     ok "emacs installed"
+}
+
+install_claude_code() {
+    if command_exists claude; then
+        skip "claude code already installed ($(claude --version 2>&1 | head -1))"
+        return
+    fi
+    log "Installing claude code..."
+    curl -fsSL https://claude.ai/install.sh | bash
+    ok "claude code installed"
 }
 
 install_uv() {
@@ -290,15 +306,16 @@ if [ "$OS" = "macos" ]; then
     ensure_homebrew
 fi
 
-install_git
-install_emacs
-install_uv
-install_duckdb
-install_tmux
-install_jq
-install_ripgrep
-install_htop
-install_ohmyzsh
-install_git_prompt
+try git          install_git
+try emacs        install_emacs
+try uv           install_uv
+try claude-code  install_claude_code
+try duckdb     install_duckdb
+try tmux       install_tmux
+try jq         install_jq
+try ripgrep    install_ripgrep
+try htop       install_htop
+try oh-my-zsh  install_ohmyzsh
+try git-prompt install_git_prompt
 
 log "Done. Open a new shell to pick up the changes."
