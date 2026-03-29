@@ -1,0 +1,38 @@
+# ~/.gitconfig
+# Identity (user.name, user.email) lives in ~/.gitconfig.local — not tracked in this repo.
+
+[include]
+    path = ~/.gitconfig.local
+
+[core]
+    editor = emacs -nw
+    autocrlf = input
+    whitespace = trailing-space,space-before-tab
+
+[init]
+    defaultBranch = main
+
+[pull]
+    rebase = false
+
+[push]
+    autoSetupRemote = true
+
+[merge]
+    conflictstyle = diff3
+
+[diff]
+    colorMoved = zebra
+
+[color]
+    ui = auto
+
+[alias]
+    st   = status
+    co   = checkout
+    br   = branch
+    cp   = cherry-pick
+    undo = reset HEAD~1 --mixed
+    ls   = log --oneline --graph --decorate -20
+    ll   = log --pretty=format:"%C(yellow)%h%Creset %s %C(blue)(%cr) %C(green)<%an>%Creset" --graph -20
+    wip  = "!git add -A && git commit -m 'wip'"

@@ -1,0 +1,52 @@
+# startup
+
+Dotfiles and bootstrap script for new servers.
+
+## Usage
+
+```bash
+git clone <your-repo-url> ~/startup
+cd ~/startup
+./install.sh
+```
+
+Re-running is safe — all steps are idempotent.
+
+To only link dotfiles (no network required):
+
+```bash
+./install.sh --dotfiles-only
+```
+
+## What gets installed
+
+| Tool | macOS | Debian |
+|------|-------|--------|
+| git | brew | apt |
+| emacs | brew | apt |
+| uv | installer | installer |
+| duckdb | brew | GitHub release |
+| tmux | brew | apt |
+| jq | brew | apt |
+| ripgrep | brew | apt |
+| htop | brew | apt |
+| oh-my-zsh | installer | installer |
+| git-prompt.sh | curl | curl |
+
+## Dotfiles
+
+| File | Purpose |
+|------|---------|
+| `.bashrc` | Bash config — prompt, history, completions |
+| `.bash_aliases` | Aliases for git, emacs, uv, etc. |
+| `.bash_functions` | Shell functions (mkcd, extract, etc.) |
+| `.zshrc` | Zsh config via oh-my-zsh |
+| `.gitconfig` | Git settings, aliases, emacs as editor |
+
+Dotfiles are symlinked from this repo into `~`. Any existing files are backed up as `<file>.bak.<timestamp>`.
+
+## Updating
+
+```bash
+cd ~/startup && git pull && ./install.sh
+```
