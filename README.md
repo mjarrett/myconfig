@@ -5,8 +5,8 @@ Dotfiles and bootstrap script for new servers.
 ## Usage
 
 ```bash
-git clone <your-repo-url> ~/startup
-cd ~/startup
+git clone https://github.com/mjarrett/myconfig ~/myconfig
+cd ~/myconfig
 ./install.sh
 ```
 
@@ -48,5 +48,5 @@ Dotfiles are symlinked from this repo into `~`. Any existing files are backed up
 ## Updating
 
 ```bash
-cd ~/startup && git pull && ./install.sh
+cd ~/myconfig && git pull && ./install.sh
 ```
