@@ -3,14 +3,6 @@ set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-DOTFILES_ONLY=0
-for arg in "$@"; do
-    case "$arg" in
-        --dotfiles-only) DOTFILES_ONLY=1 ;;
-        *) echo "Unknown argument: $arg"; exit 1 ;;
-    esac
-done
-
 # ── Helpers ──────────────────────────────────────────────────────────────────
 
 log()  { echo "==> $*"; }
@@ -285,25 +277,6 @@ link_dotfile() {
 OS="$(detect_os)"
 log "Detected OS: $OS"
 
-if [ "$DOTFILES_ONLY" -eq 0 ]; then
-    if [ "$OS" = "macos" ]; then
-        ensure_homebrew
-    fi
-
-    install_git
-    install_emacs
-    install_uv
-    install_duckdb
-    install_tmux
-    install_jq
-    install_ripgrep
-    install_htop
-    install_ohmyzsh
-    install_git_prompt
-else
-    log "Skipping tool installation (--dotfiles-only)"
-fi
-
 log "Linking dotfiles..."
 link_dotfile .bashrc
 link_dotfile .zshrc
@@ -312,5 +285,20 @@ link_dotfile .bash_aliases
 link_dotfile .bash_functions
 
 configure_git_identity
+
+if [ "$OS" = "macos" ]; then
+    ensure_homebrew
+fi
+
+install_git
+install_emacs
+install_uv
+install_duckdb
+install_tmux
+install_jq
+install_ripgrep
+install_htop
+install_ohmyzsh
+install_git_prompt
 
 log "Done. Open a new shell to pick up the changes."

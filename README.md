@@ -1,4 +1,4 @@
-# startup
+# myconfig
 
 Dotfiles and bootstrap script for new servers.
 
@@ -10,13 +10,7 @@ cd ~/myconfig
 ./install.sh
 ```
 
-Re-running is safe — all steps are idempotent.
-
-To only link dotfiles (no network required):
-
-```bash
-./install.sh --dotfiles-only
-```
+Re-running is safe — all steps are idempotent. Dotfiles are linked first, so they're in place even if a tool installation fails.
 
 ## What gets installed
 
